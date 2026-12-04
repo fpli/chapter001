@@ -11,14 +11,14 @@ int main()
 
     /* 保存 longjmp 的调用环境 */
     val = setjmp(env_buffer);
-    if (val != 0)
+    if (val == 0)
     {
-        printf("the return value from longjmp() = %d\n", val);
-        //exit(0);
-    } else {
         printf("++++++++++++++\n");
-        printf("will longjmp \n");
-        jmpfunction(env_buffer);
+        printf("normal branch, function setjmp returned value = %d\n", val);
+        printf("fake exception then will longjmp \n");
+        jmpfunction(env_buffer); // like throw exception
+    } else { //like catch block
+        printf("exception branch, function setjmp returned value = %d\n", val);
     }
     
     printf("----------******--------\n");
