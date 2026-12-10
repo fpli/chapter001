@@ -44,7 +44,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 link_directories("${PROJECT_SOURCE_DIR}/lib")
 
 # add executable(target name source file list, separate by space or simecolon)
-# add_executable(app "${PROJECT_SOURCE_DIR}/src/app.c")
+add_executable(app "${PROJECT_SOURCE_DIR}/src/main.c")
 
 # add library(target name library type source file list)
 target_link_libraries(app pthread)
