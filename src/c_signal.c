@@ -1,4 +1,4 @@
-//#define _XOPEN_SOURCE
+// #define _XOPEN_SOURCE
 #define _GNU_SOURCE
 
 #include <stdio.h>
@@ -16,27 +16,38 @@ void catch_sigchd(int signal)
    pid_t wpid;
    while ((wpid = wait(&status)) != -1)
    {
-      /* code */
-      printf("pid = %d \n", wpid);
-
       if (WIFEXITED(status))
       {
-         /* code */
-         WEXITSTATUS(status);
-         printf("child dead normally \n");
+         // 子进程正常退出
+         printf("Child pid = %d, exited normally with status: %d\n", wpid, WEXITSTATUS(status));
       }
       else if (WIFSIGNALED(status))
       {
-         /* code */
-         int n = WTERMSIG(status);
-         printf("pid = %d  signal = %d \n", wpid, n);
+         // 子进程被信号终止
+         printf("Child pid = %d, terminated by signal: %d\n", wpid, WTERMSIG(status));
+
+         // 检查是否有核心转储
+         if (WCOREDUMP(status))
+         {
+            printf("Child pid = %d, core dump generated\n", wpid);
+         }
+      }
+      else if (WIFSTOPPED(status))
+      {
+         // 子进程被暂停
+         printf("Child pid = %d, stopped by signal: %d\n", wpid, WSTOPSIG(status));
+      }
+      else if (WIFCONTINUED(status))
+      {
+         // 子进程继续执行（SIGCONT）
+         printf("Child pid = %d, continued\n", wpid);
       }
    }
-   
+
    // while ((wpid = waitpid(-1, &status, WNOHANG)) != -1)
    // {
    //    /* code */
-   //    if (wpid == 0) 
+   //    if (wpid == 0)
    //       continue;
    //    printf("pid = %d \n", wpid);
 
@@ -59,10 +70,10 @@ void catch_sigchd(int signal)
       /* code */
       perror("waitpid");
    }
-   
 }
 
-int main () {
+int main()
+{
 
    // first of all, block signal for child process
    sigset_t set;
@@ -80,9 +91,8 @@ int main () {
       {
          break;
       }
-
    }
-   
+
    if (i == 15)
    {
       printf("I'm parent.\n");
@@ -99,27 +109,24 @@ int main () {
       sigprocmask(SIG_UNBLOCK, &set, NULL);
 
       sleep(10);
-   } 
-   else 
+   }
+   else
    {
       sleep(2);
       printf("child. i = %d \n", i);
    }
 
-
-
-   //signal(SIGINT, signalhandler);
-
-   
+   // signal(SIGINT, signalhandler);
 
    // while(1) {
    //    printf("Going to sleep for a second...\n");
-   //    sleep(1); 
+   //    sleep(1);
    // }
    return 0;
 }
 
-void signalhandler(int signalnum) {
+void signalhandler(int signalnum)
+{
    printf("Caught signal %d, coming out...\n", signalnum);
    exit(1);
 }
