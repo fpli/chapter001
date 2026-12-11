@@ -32,14 +32,16 @@ set(LIBRARY_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/lib)
 add_definitions(-DDEBUG)
 
 # set c standard
-set(CMAKE_C_STANDARD 23)
+# set(CMAKE_C_STANDARD 23)
 # set c standard required
-set(CMAKE_C_STANDARD_REQUIRED ON)
+# set(CMAKE_C_STANDARD_REQUIRED ON)
 # (可选) enable 编译器扩展（如 GNU 扩展）
-set(CMAKE_C_EXTENSIONS ON)
+# set(CMAKE_C_EXTENSIONS ON)
 
+# every taget can have its own compile features, so we can set the c standard for each target
 # add executable(target name source file list, separate by space or simecolon)
 add_executable(app "${PROJECT_SOURCE_DIR}/src/main.c")
+target_compile_features(app PRIVATE c_std_23)
 
 target_include_directories(app PRIVATE ${PROJECT_SOURCE_DIR}/include)
 # add library(target name library type source file list)
