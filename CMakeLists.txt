@@ -32,9 +32,11 @@ set(LIBRARY_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/lib)
 add_definitions(-DDEBUG)
 
 # set c standard
-set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD 23)
 # set c standard required
 set(CMAKE_C_STANDARD_REQUIRED ON)
+# (可选) enable 编译器扩展（如 GNU 扩展）
+set(CMAKE_C_EXTENSIONS ON)
 
 # add executable(target name source file list, separate by space or simecolon)
 add_executable(app "${PROJECT_SOURCE_DIR}/src/main.c")
