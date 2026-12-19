@@ -18,13 +18,11 @@ void *t_run(void *arg)
 int main(int argc, char const *argv[])
 {
     pid_t pid = fork();
-    if (pid == 0)
-    {
+    if (pid == 0) {
         printf("child process\n");
         pthread_t tid;
         int ret = pthread_create(&tid, NULL, (void *)t_run, NULL);
-        if (ret != 0)
-        {
+        if (ret != 0) {
             perror("pthread_create");
             exit(1);
         }
@@ -43,13 +41,10 @@ int main(int argc, char const *argv[])
         // printf("pthread_exit --- \n");
         exit(25);
         return 0;
-    } 
-    else if (pid > 0)
-    {
+    } else if (pid > 0) {
         int status;
         pid = wait(&status);
-        if (WIFEXITED(status))
-        {
+        if (WIFEXITED(status)) {
             printf("child process exit code: %d\n", WEXITSTATUS(status));
         } else {
             printf("child process exit abnormally %d \n", status);

@@ -52,8 +52,7 @@ int main(int argc, char const *argv[])
         /* code */
         printf("pid: %d \n", getpid());
         n = read(sockfd, buffer, sizeof(buffer));
-        if (n == 0)
-        {
+        if (n == 0) {
             return 0;
         }
         //write(STDOUT_FILENO, buffer, n);

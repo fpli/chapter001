@@ -45,12 +45,9 @@ char *c()
 
 static long facttail(long n, int a)
 {
-  if (n < 0 || n == 0 || n == 1)
-  {
+  if (n < 0 || n == 0 || n == 1){
     return a;
-  }
-  else
-  {
+  } else {
     return facttail(n - 1, a * n);
   }
 }
@@ -62,12 +59,9 @@ long factorial(long n)
 
 long f(int n)
 {
-  if (n == 1)
-  {
+  if (n == 1){
     return 10L;
-  }
-  else
-  {
+  } else {
     return f(n-1) * 2 + 6;
   }
 }
@@ -109,13 +103,16 @@ int main(int argc, char *args[])
   int *pt = &m;
   printf("*pt = %d \n", *pt);
 
-  Task t = {
-      1, 2, myfun};
+  Task t = {1, 2, myfun};
 
   Task *ptask = &t;
   m = ptask->p(30);
   Task_Point ptt = &t;
   printf("--- %d, pt->i =%d \n", m, ptt->i);
+  char *str = "This is a long line, which should be broken into two lines "
+              "to avoid exceeding the 80-character limit. "
+              "======================================= ";
+  printf("%s\n", str);
   getchar();
   return 0;
 }

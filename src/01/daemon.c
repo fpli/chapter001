@@ -47,8 +47,7 @@ int main(int argc, char const *argv[])
 
     pid_t pid, sid;
     pid = fork();
-    if (pid == 0)
-    {
+    if (pid == 0) {
          setsid();
          sleep(5);
          return 20;
@@ -57,8 +56,7 @@ int main(int argc, char const *argv[])
    
     int ret;
     wait(&ret);
-    if (WIFEXITED(ret))
-    {
+    if (WIFEXITED(ret)) {
         printf("Child exited with status %d\n", WEXITSTATUS(ret));
     }
     return 0;

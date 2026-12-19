@@ -21,8 +21,7 @@ int main(int argc, char **argv)
 
     sem_init(&sem, 1, 1);
     pid = fork();
-    if (0 == pid)
-    {
+    if (0 == pid) {
         for (int i = 0; i < loop; i++)
         {
             sem_wait(&sem);
@@ -30,9 +29,7 @@ int main(int argc, char **argv)
             sleep(rand() % 3);
             sem_post(&sem);
         }
-    }
-    else
-    {
+    } else if (pid > 0) {
         for (int i = 0; i < loop; i++)
         {
             sem_wait(&sem);
@@ -40,7 +37,11 @@ int main(int argc, char **argv)
             sleep(rand() % 3);
             sem_post(&sem);
         }
+        wait(NULL);
+        sem_destroy(&sem);
+    } else {
+        perror("system call failed:");
     }
-    sem_destroy(&sem);
+    
     return 0;
 }

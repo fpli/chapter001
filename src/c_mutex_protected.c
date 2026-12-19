@@ -50,10 +50,13 @@ void *tfn(void *arg)
     printf("thread 1: push complete \n");
     
     // sleep(2);
+    int n = 0;
 
     // 模拟工作... 
-    while(1){ 
-    //    执行大量的计算工作...
+    while (n < 5) {
+        n++;
+        printf("thread 1: working... %d\n", n);
+        // 执行大量的计算工作...
         do_heavy_work();
 
         // 显式检查是否有取消请求
@@ -86,7 +89,7 @@ int main(int argc, char const *argv[])
     取消点和资源清理怎么做
     取消点‌：是线程检查取消请求并执行终止动作的特定位置，常见取消点包括 sleep、pthread_cond_wait、read、write、pthread_join 等系统调用及阻塞函数。
     手动设置取消点‌：在线程循环中可调用 pthread_testcancel() 主动检查取消请求，执行前需确保相关资源已释放。
-    资源清理‌：推荐使用 pthread_cleanup_push 注册清理函数（如关闭文件、释放互斥量），当线程被取消或正常退出时自动执行清理，避免内存泄漏[citation]。
+    资源清理‌：推荐使用 pthread_cleanup_push 注册清理函数（如关闭文件描述符,释放互斥量,释放内存等），当线程被取消或正常退出时自动执行清理，避免资源泄漏,死锁。
     完整流程‌：创建线程→设置取消状态/类型→线程运行中定期检查取消点→主线程调用 pthread_cancel 发送请求→主线程调用 pthread_join 等待线程退出并回收资源。‌‌‌
      */
 
