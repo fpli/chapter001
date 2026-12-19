@@ -10,7 +10,7 @@ int global_var = 100;
 int main(int argc, char const *argv[])
 {
     int fd = open("temp", O_CREAT|O_RDWR|O_TRUNC, 0644);
-    if (fd < 0){
+    if (fd < 0) {
         perror("open");
         return -1;
     }
@@ -50,25 +50,18 @@ int main(int argc, char const *argv[])
             exit(0);
         }
 
-        if (WIFEXITED(status))
-        {
+        if (WIFEXITED(status)) {
             /* code */
             printf("child pid: %d, child status: %d \n", pid, WEXITSTATUS(status));
-        }
-        else if (WIFSIGNALED(status))
-        {
+        } else if (WIFSIGNALED(status)) {
             /* code */
             int sigNum = WTERMSIG(status);
             printf("child process %d, signal number: %d \n", pid, sigNum);
-        } 
-        else if (WIFSTOPPED(status))
-        {
+        } else if (WIFSTOPPED(status)) {
             /* code */
             int stop = WSTOPSIG(status);
             printf("child process %d, stop number: %d \n", pid, stop);
-        }
-        else
-        {
+        } else {
             /* code */
             printf("unknowen error \n");
         }

@@ -11,8 +11,7 @@ int main(int argc, char *argv[])
     int pipefd[2];
     char buf;
     pid_t cpid;
-    if (argc != 2)
-    {
+    if (argc != 2) {
         fprintf(stderr, "Usage: %s <string>\n", argv[0]);
         exit(EXIT_FAILURE);
     }
@@ -24,8 +23,7 @@ int main(int argc, char *argv[])
     if (cpid == -1)
         err(EXIT_FAILURE, "fork");
 
-    if (cpid == 0)
-    {                               /* Child reads from pipe */
+    if (cpid == 0) {                               /* Child reads from pipe */
         if (close(pipefd[1]) == -1) /* Close unused write end */
             err(EXIT_FAILURE, "close");
 
@@ -40,9 +38,7 @@ int main(int argc, char *argv[])
         if (close(pipefd[0]) == -1)
             err(EXIT_FAILURE, "close");
         _exit(EXIT_SUCCESS);
-    }
-    else
-    {                               /* Parent writes argv[1] to pipe */
+    } else {                               /* Parent writes argv[1] to pipe */
         if (close(pipefd[0]) == -1) /* Close unused read end */
             err(EXIT_FAILURE, "close");
         if (write(pipefd[1], argv[1], strlen(argv[1])) != strlen(argv[1]))

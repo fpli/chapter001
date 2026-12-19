@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
 #include <fcntl.h>
 #include <sys/mman.h>
 
@@ -26,7 +27,7 @@ int main(int argc, char **argv)
         {
             sem_wait(&sem);
             printf("child %d: %d\n", getpid(), (*(int *)ptr)++);
-            sleep(rand() % 3);
+            //sleep(rand() % 3);
             sem_post(&sem);
         }
     } else if (pid > 0) {
@@ -34,11 +35,12 @@ int main(int argc, char **argv)
         {
             sem_wait(&sem);
             printf("parent %d: %d\n", getpid(), (*(int *)ptr)++);
-            sleep(rand() % 3);
+            //sleep(rand() % 3);
             sem_post(&sem);
         }
         wait(NULL);
         sem_destroy(&sem);
+        unlink("log.txt");
     } else {
         perror("system call failed:");
     }

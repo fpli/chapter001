@@ -39,8 +39,7 @@ int main(int argc, char const *argv[])
 
     // Open person.dat for reading
     infile = fopen("person1.dat", "wb+");
-    if (infile == NULL)
-    {
+    if (infile == NULL) {
         fprintf(stderr, "\nError opening file\n");
         exit(1);
     }
