@@ -17,7 +17,7 @@ int main()
     // 运行时生成 /dev/shm/sem.named_sem
 	char *sem_name = "/named_sem";
 
-	//初始化有名信号量 通过sem_open（）直接创建并初始化一个信号量，返回值就是信号量
+	//初始化有名信号量 通过sem_open直接创建并初始化一个信号量，返回值就是信号量
 	sem_t *sem = sem_open(sem_name, O_CREAT, 0666, 0);
 
 	//创建子进程
@@ -34,7 +34,7 @@ int main()
 		printf("this is father\n");
 
 		//等待回收子进程
-		waitpid(pid,NULL,0);
+		waitpid(pid, NULL, 0);
 
 		//释放引用  每个进程在使用完信号量后还要关闭对信号量的连接 sem_close 用专门的函数
 		sem_close(sem);
