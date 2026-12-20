@@ -19,8 +19,7 @@ int main()
     server_addr.sin_port = htons(server_port);
 
     int ret = connect(sockfd, (struct sockaddr *)&server_addr, sizeof(server_addr));
-    if (-1 == ret)
-    {
+    if (-1 == ret) {
         printf("connect failed, errno:%d\n", errno);
     }
 

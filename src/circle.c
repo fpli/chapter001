@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct gfun
+typedef struct
 {
     int (*pfun)(int, int);
 } gfun;

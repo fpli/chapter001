@@ -15,8 +15,7 @@ int main(void)
     /* Get information about the user ID. */
     me = getuid();
     my_passwd = getpwuid(me);
-    if (!my_passwd)
-    {
+    if (!my_passwd) {
         printf("Couldn't find out about user %d.\n", (int)me);
         exit(EXIT_FAILURE);
     }
@@ -30,16 +29,13 @@ int main(void)
 
     /* Get information about the default group ID. */
     my_group = getgrgid(my_passwd->pw_gid);
-    if (!my_group)
-    {
-        printf("Couldn't find out about group %d.\n",
-               (int)my_passwd->pw_gid);
+    if (!my_group) {
+        printf("Couldn't find out about group %d.\n", (int)my_passwd->pw_gid);
         exit(EXIT_FAILURE);
     }
 
     /* Print the information. */
-    printf("My default group is %s (%d).\n",
-           my_group->gr_name, (int)(my_passwd->pw_gid));
+    printf("My default group is %s (%d).\n", my_group->gr_name, (int)(my_passwd->pw_gid));
     printf("The members of this group are:\n");
     members = my_group->gr_mem;
     while (*members)

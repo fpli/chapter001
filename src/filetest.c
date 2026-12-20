@@ -20,8 +20,7 @@ int main(int argc, const char *argv[])
         printf("%s \n", buf);
     }
 
-    if (NULL != fp)
-    {
+    if (NULL != fp) {
         fclose(fp);
     }
     return 0;
@@ -40,8 +39,7 @@ void readFile(const char *filename)
         memset(buffer, 0, 4096);
     }
 
-    if (NULL != f)
-    {
+    if (NULL != f) {
         fclose(f);
     }
 }

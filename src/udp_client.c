@@ -30,8 +30,7 @@ int main(int argc, char const *argv[])
             perror("sendto error");
 
         n = recvfrom(sockfd, buf, BUFSIZ, 0, NULL, 0);
-        if (n == -1)
-        {
+        if (n == -1) {
             perror("recvfrom error");
         }
         

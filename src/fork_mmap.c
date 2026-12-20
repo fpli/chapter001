@@ -21,7 +21,7 @@ int main(int argc, char const *argv[])
     /* code */
     p =  (int *)mmap(NULL, 4, PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0);
     //p =  (int *)mmap(NULL, 4, PROT_READ|PROT_WRITE, MAP_PRIVATE, fd, 0);
-    if (p == MAP_FAILED){
+    if (p == MAP_FAILED) {
         perror("map");
         return -1;
     }
@@ -30,7 +30,7 @@ int main(int argc, char const *argv[])
     close(fd);
 
     pid_t pid = fork();
-    if (pid == 0){
+    if (pid == 0) {
         *p = 2000;
         global_var = 200;
         printf("pid = %d, *p = %d, p = %p, global_var = %d, var add = %p \n", getpid(), *p, p, global_var, &global_var);
@@ -45,7 +45,7 @@ int main(int argc, char const *argv[])
         int status;
         pid = wait(&status);
         // pid = waitpid(-1, &status, WNOHANG);
-        if (status == -1){
+        if (status == -1) {
             perror("wait error");
             exit(0);
         }

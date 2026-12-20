@@ -33,7 +33,7 @@ int main(int argc, char const *argv[])
         /* code */
         cli_addr_len = sizeof(cli_addr);
         n = recvfrom(sock_fd, buf, BUFSIZ, 0, (struct sockaddr *)&cli_addr, &cli_addr_len);
-        if (n == -1){
+        if (n == -1) {
             perror("recvfrom error");
         }
 

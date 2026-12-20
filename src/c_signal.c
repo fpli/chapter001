@@ -16,29 +16,21 @@ void catch_sigchd(int signal)
    pid_t wpid;
    while ((wpid = wait(&status)) != -1)
    {
-      if (WIFEXITED(status))
-      {
+      if (WIFEXITED(status)) {
          // 子进程正常退出
          printf("Child pid = %d, exited normally with status: %d\n", wpid, WEXITSTATUS(status));
-      }
-      else if (WIFSIGNALED(status))
-      {
+      } else if (WIFSIGNALED(status)) {
          // 子进程被信号终止
          printf("Child pid = %d, terminated by signal: %d\n", wpid, WTERMSIG(status));
 
          // 检查是否有核心转储
-         if (WCOREDUMP(status))
-         {
+         if (WCOREDUMP(status)) {
             printf("Child pid = %d, core dump generated\n", wpid);
          }
-      }
-      else if (WIFSTOPPED(status))
-      {
+      } else if (WIFSTOPPED(status)) {
          // 子进程被暂停
          printf("Child pid = %d, stopped by signal: %d\n", wpid, WSTOPSIG(status));
-      }
-      else if (WIFCONTINUED(status))
-      {
+      } else if (WIFCONTINUED(status)) {
          // 子进程继续执行（SIGCONT）
          printf("Child pid = %d, continued\n", wpid);
       }
@@ -65,8 +57,7 @@ void catch_sigchd(int signal)
    //    }
    // }
 
-   if (wpid == -1)
-   {
+   if (wpid == -1) {
       /* code */
       perror("waitpid");
    }
@@ -87,14 +78,12 @@ int main()
    {
       /* code */
       ret = fork();
-      if (ret == 0)
-      {
+      if (ret == 0) {
          break;
       }
    }
 
-   if (i == 15)
-   {
+   if (i == 15) {
       printf("I'm parent.\n");
 
       struct sigaction act, oact;
@@ -109,9 +98,7 @@ int main()
       sigprocmask(SIG_UNBLOCK, &set, NULL);
 
       sleep(10);
-   }
-   else
-   {
+   } else {
       sleep(2);
       printf("child. i = %d \n", i);
    }

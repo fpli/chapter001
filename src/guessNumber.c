@@ -38,22 +38,16 @@ int main(int argc, char *argv[], char *envp[])
         for (int j = 0; j < 4; j++)
         {
             // printf("array1[%d] = %d \n", j, array1[j]);
-            if (array2[j] < array1[j])
-            {
+            if (array2[j] < array1[j]) {
                 printf("the %d is less than. \n", j + 1);
-            }
-            else if (array2[j] > array1[j])
-            {
+            } else if (array2[j] > array1[j]) {
                 printf("the %d is greater than. \n", j + 1);
-            }
-            else
-            {
+            } else {
                 printf("the %d is equales. \n\n", j + 1);
                 n++;
             }
         }
-        if (4 == n)
-        {
+        if (4 == n) {
             printf("you are right. good.\n");
             break;
         }

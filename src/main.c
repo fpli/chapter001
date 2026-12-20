@@ -17,7 +17,6 @@ void* fun(void * argv)
 
 int getArea()
 {
-
     return 20;
 }
 
@@ -28,7 +27,7 @@ int main(int argc, char const *argv[], char * envp[])
     printf("a = %d\n", 10);
     for (int i = 0; ; i++)
     {
-        if (envp[i] == NULL){
+        if (envp[i] == NULL) {
             break;
         }
         printf("env variable = %s\n", envp[i]);

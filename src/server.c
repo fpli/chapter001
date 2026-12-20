@@ -27,18 +27,12 @@ int main()
     address.sin_port = htons(port);
 
     int ret = bind(sockfd, (struct sockaddr *)&address, sizeof(address));
-    if (-1 == ret)
-    {
-        if (errno == EACCES)
-        {
+    if (-1 == ret) {
+        if (errno == EACCES) {
             exit(1); // 没有权限
-        }
-        else if (errno == EADDRINUSE)
-        {
+        } else if (errno == EADDRINUSE) {
             exit(2); // 端口被占用
-        }
-        else
-        {
+        } else {
             exit(errno);
         }
     }
@@ -52,12 +46,9 @@ int main()
         struct sockaddr_in client;
         socklen_t client_addrlen = sizeof(client);
         int connfd = accept(sockfd, (struct sockaddr *)&client, &client_addrlen);
-        if (connfd < 0)
-        {
+        if (connfd < 0) {
             printf("accept failed, errno:%d\n", errno);
-        }
-        else
-        {
+        } else {
             char client_ip[INET_ADDRSTRLEN];
             printf("connected with %s:%d\n", inet_ntop(AF_INET, &client.sin_addr, client_ip, INET_ADDRSTRLEN), ntohs(client.sin_port));
             char buffer[1024];
