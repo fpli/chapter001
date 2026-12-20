@@ -3,7 +3,6 @@
 #include<stdlib.h>
 #include<strings.h>
 #include<arpa/inet.h>
-#include<ctype.h>
 
 #define PORT 8000
 

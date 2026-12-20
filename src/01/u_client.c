@@ -30,7 +30,7 @@ int main(int argc, char *argv[])
     socklen_t len = offsetof(struct sockaddr_un, sun_path) + strlen(cli_addr.sun_path);
 
     unlink(CLIE_SOCK);
-
+    // 显示绑定(SOCK_STREAM下 不是必须的)
     bind(cfd, (struct sockaddr *)&cli_addr, len);
     // end
 
