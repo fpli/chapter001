@@ -9,7 +9,10 @@
 int main()
 {
     int sockfd = socket(AF_INET, SOCK_STREAM, 0);
-    assert(sockfd > 0);
+    // assert(sockfd > 0);
+    if (sockfd < 0) {
+        error(1, errno, "create socket failed");
+    }
 
     char *server_ip = "127.0.0.1";
     int server_port = 10086;

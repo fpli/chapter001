@@ -14,16 +14,24 @@ int main()
     int port = 10086;
 
     int sockfd = socket(PF_INET, SOCK_STREAM, 0);
-    assert(sockfd > 0);
+    // assert(sockfd > 0);
+    if (sockfd < 0) {
+        error(1, errno, "create socket failed");
+    }
 
     struct sockaddr_in address;
     bzero(&address, sizeof(address));
     address.sin_family = AF_INET;
+    // IP 用 inet_pton 优先使用 inet_pton‌：它是现代标准，安全且自动处理字节序，无需手动计算整数。
+    inet_pton(AF_INET, ip, &address.sin_addr);
 
-    //inet_pton(AF_INET, ip, &address.sin_addr);
+    // 为了代码跨平台兼容，‌必须始终调用 htonl
+    // htonl（Host to Network Long）用于将 32 位整数从‌主机字节序‌转换为‌网络字节序‌
+    // INADDR_ANY: 通配地址,多网卡支持,动态适应‌：即使服务器的 IP 地址发生变化（如 DHCP 重新分配），只要端口不变，服务依然可用，无需修改代码重新编译。
+    // address.sin_addr.s_addr = htonl(INADDR_ANY);
 
-    address.sin_addr.s_addr = htonl(INADDR_ANY);
-    
+
+    // 端口用 htons，
     address.sin_port = htons(port);
 
     int ret = bind(sockfd, (struct sockaddr *)&address, sizeof(address));
