@@ -26,6 +26,7 @@
 #include <unistd.h>
 #include <pthread.h>
 #include <errno.h>
+#include <sys/wait.h>
 
 #define SHM_NAME "/my_shm_mutex"
 #define SHM_SIZE 4096
@@ -75,7 +76,13 @@ int main() {
     pthread_mutexattr_destroy(&attr);
 
     // --- 模拟业务逻辑 ---
-    
+    // 创建子进程，父子进程共享同一块共享内存
+    pid_t pid = fork();
+    if (pid < 0) {
+        perror("fork");
+        exit(EXIT_FAILURE);
+    }
+
     // 加锁
     int ret = pthread_mutex_lock(&shared->mutex);
     if (ret == EOWNERDEAD) {
@@ -88,16 +95,21 @@ int main() {
 
     // 临界区：安全访问共享数据
     shared->counter++;
-    printf("Counter: %d\n", shared->counter);
+    printf("Process %d: Attempting to lock mutex, Counter: %d\n", getpid(), shared->counter);
 
     // 解锁
     pthread_mutex_unlock(&shared->mutex);
 
-    // --- 清理工作（通常由最后一个使用的进程执行） ---
-    // pthread_mutex_destroy(&shared->mutex); // 销毁锁
-    // munmap(shared, sizeof(SharedData));    // 解除映射
-    // close(fd);                             // 关闭文件描述符
-    // shm_unlink(SHM_NAME);                  // 删除共享内存对象
+    if (pid > 0) {
+        wait(NULL); // 父进程等待子进程结束
+        // 5. 清理资源
+        // --- 清理工作（通常由最后一个使用的进程执行） ---
+        pthread_mutex_destroy(&shared->mutex); // 销毁锁
+        munmap(shared, sizeof(SharedData));    // 解除映射
+        close(fd);                             // 关闭文件描述符
+        shm_unlink(SHM_NAME);                  // 删除共享内存对象
+    }
+    
 
     return 0;
 }
