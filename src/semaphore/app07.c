@@ -20,6 +20,7 @@
 #include <semaphore.h>
 #include <fcntl.h>
 #include <stdio.h>
+#include <unistd.h>
 #include <stdlib.h>
 
 int main() 
@@ -28,10 +29,11 @@ int main()
     sem_t *sem = sem_open("/my_semaphore", O_CREAT | O_RDWR, 0644, 1);
     if (sem == SEM_FAILED) {
         perror("sem_open failed");
-        return 1;
+        exit(EXIT_FAILURE);
     }
     sem_wait(sem);    // P 操作，拿不到就阻塞
     // 访问共享资源...
+    sleep(120);       // 模拟访问共享资源的耗时操作
 
     sem_post(sem);    // V 操作，释放资源
     sem_close(sem);                    // 关闭信号量

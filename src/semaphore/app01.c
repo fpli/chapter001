@@ -29,9 +29,9 @@ void *plusOne(void *argv) {
 
 int main() {
 	//初始化信号量
-	int semr = sem_init(&unnamed_sem,0,1);
-	if (semr != 0) {
-		perror("semr");
+	int ret = sem_init(&unnamed_sem, 0, 1);
+	if (ret != 0) {
+		perror("sem_init");
 		return 1;
 	}
 
@@ -46,10 +46,10 @@ int main() {
 	    pthread_join(tid[i], NULL);
 	}
 
-	int  semr2 = sem_destroy(&unnamed_sem);
+	ret = sem_destroy(&unnamed_sem);
 
-	if (semr2 != 0) {
-		perror("semr2");
+	if (ret != 0) {
+		perror("sem_destroy");
 		return 1;
 	}
 
