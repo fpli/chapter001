@@ -46,6 +46,8 @@ void cleanup_handler(int status, void *arg)
     } else {
         printf("[Cleanup] Error: Performing emergency cleanup...\n");
     }
+
+    free(msg); // 释放动态分配的内存
 }
 
 int main(void)
@@ -58,6 +60,7 @@ int main(void)
     m->b = 100L;
     strcpy(m->g, "gfgfgfg-hello, good afternoon. english is very good for us.");
     printf("%lu, %lu, %lu, %s \n", sizeof(p), sizeof(l), sizeof(m), m->g);
+    free(m);
 
     /**
      * atexit 是 C/C++ 标准库中用于注册‌进程正常终止时执行的清理函数‌的机制。
