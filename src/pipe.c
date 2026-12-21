@@ -35,18 +35,24 @@ int main(int argc, char *argv[])
 
         if (write(STDOUT_FILENO, "\n", 1) != 1)
             err(EXIT_FAILURE, "write");
+
         if (close(pipefd[0]) == -1)
             err(EXIT_FAILURE, "close");
+
         _exit(EXIT_SUCCESS);
     } else {                               /* Parent writes argv[1] to pipe */
         if (close(pipefd[0]) == -1) /* Close unused read end */
             err(EXIT_FAILURE, "close");
+
         if (write(pipefd[1], argv[1], strlen(argv[1])) != strlen(argv[1]))
             err(EXIT_FAILURE, "write");
+
         if (close(pipefd[1]) == -1) /* Reader will see EOF */
             err(EXIT_FAILURE, "close");
+
         if (wait(NULL) == -1) /* Wait for child */
             err(EXIT_FAILURE, "wait");
+
         exit(EXIT_SUCCESS);
     }
 }

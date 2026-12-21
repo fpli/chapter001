@@ -18,12 +18,13 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 
+// 高性能数据传输‌	‌共享内存 + 信号量‌	共享内存负责传数据，信号量负责同步，兼顾速度与正确性。
 int main()
 {
 	char *sem_name = "/named_sem";
 	char *shm_name = "/named_sem_shm";
 
-	//初始化有名信号量
+	//初始化命名信号量
 	sem_t *sem = sem_open(sem_name, O_CREAT, 0666, 1);
 
 	//初始化共享内存  shm_open打开共享内存文件
@@ -31,7 +32,7 @@ int main()
 	int fd = shm_open(shm_name , O_CREAT | O_RDWR ,0666);
 
 	//调整共享内存大小
-	ftruncate(fd, sizeof(fd));
+	ftruncate(fd, sizeof(int));
 
 	//映射    前后权限写给谁?
 	int *value = mmap(NULL, sizeof(int), PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);

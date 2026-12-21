@@ -4,7 +4,8 @@
 
 #define MEM_SIZE 32 * 1024 * 1024 * 1024
 
-int main() {
+// int main(void) 表示不接受任何参数
+int main(void) {
     char* addr = (char*) malloc((long)MEM_SIZE);
     printf("主线程调用malloc后, 目前共申请了 32gb 的虚拟内存\n");
     

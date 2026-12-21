@@ -11,7 +11,7 @@ struct ret
 };
 
 
-int main()
+int main(void)
 {
     int *p;
     char *l = "fgdgdffdfdfdsfvddfvdvdsvf";

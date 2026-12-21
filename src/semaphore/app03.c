@@ -19,6 +19,7 @@
 #include <time.h>
 #include <pthread.h>
 
+// anonymous semaphore  匿名信号量
 sem_t empty;
 sem_t full;
 

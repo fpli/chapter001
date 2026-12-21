@@ -35,13 +35,14 @@ int main(int argc, char const *argv[])
         global_var = 200;
         printf("pid = %d, *p = %d, p = %p, global_var = %d, var add = %p \n", getpid(), *p, p, global_var, &global_var);
         exit(255);
-    } else {
+    } else if (pid > 0) {
         global_var = 300;
         *p = 5000;
         sleep(1);
         printf("pid = %d, *p = %d, p = %p, global_var = %d, var add = %p \n", getpid(), *p, p, global_var, &global_var);
         munmap(p, 4);
         unlink("temp");
+
         int status;
         pid = wait(&status);
         // pid = waitpid(-1, &status, WNOHANG);
@@ -67,6 +68,10 @@ int main(int argc, char const *argv[])
         }
     
         
+    } else {
+        perror("fork error");
+        exit(0);
     }
+    
     return 0;
 }

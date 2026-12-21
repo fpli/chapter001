@@ -14,6 +14,11 @@
 #define BUFFER_SIZE 1024
 #define MAXLINE 1024
 
+/** 
+ * 获取命令行参数，必须把 main 函数改成带参数的标准形式：
+ *     int main(int argc, char *argv[]) 
+ *  或 int main(int argc, char **argv)
+ */
 // ./unixdataserver /tmp/unixdata.sock
 int main(int argc, char **argv) {
     if (argc != 2) {

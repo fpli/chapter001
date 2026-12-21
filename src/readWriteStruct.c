@@ -51,7 +51,7 @@ int main(int argc, char const *argv[])
 
     struct person read_struct;
 
-    // setting pointer to start of the file
+    // setting file pointer to the start of the file
     rewind(infile);
 
     // reading to read_struct
