@@ -20,7 +20,7 @@ int main(int argc, char **argv)
  
     int listenfd, connfd;
     socklen_t clilen;
-    struct sockaddr_un cliaddr, servaddr;
+    struct sockaddr_un cliaddr = {0}, servaddr = {0};
  
     listenfd = socket(AF_LOCAL, SOCK_STREAM, 0);
     if (listenfd < 0) {
@@ -29,7 +29,7 @@ int main(int argc, char **argv)
  
     char *local_path = argv[1];
     unlink(local_path);
-    bzero(&servaddr, sizeof(servaddr));
+    
     servaddr.sun_family = AF_LOCAL;
     strcpy(servaddr.sun_path, local_path);
  
