@@ -20,14 +20,13 @@ int main(int argc, char **argv)
     }
  
     int sockfd;
-    struct sockaddr_un servaddr;
+    struct sockaddr_un servaddr = {0};
  
     sockfd = socket(AF_LOCAL, SOCK_STREAM, 0);
     if (sockfd < 0) {
         error(1, errno, "create socket failed");
     }
  
-    bzero(&servaddr, sizeof(servaddr));
     servaddr.sun_family = AF_LOCAL;
     strcpy(servaddr.sun_path, argv[1]);
  
@@ -35,10 +34,10 @@ int main(int argc, char **argv)
         error(1, errno, "connect failed");
     }
  
-    char send_line[1024];
-    bzero(send_line, sizeof(send_line));
-    char recv_line[1024];
-    bzero(recv_line, sizeof(recv_line));
+    char send_line[1024] = {0};
+    
+    char recv_line[1024] = {0};
+
  
     while (fgets(send_line, sizeof(send_line), stdin) != NULL) 
     {
