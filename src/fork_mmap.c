@@ -22,7 +22,7 @@ int main(int argc, char const *argv[])
     p =  (int *)mmap(NULL, 4, PROT_READ|PROT_WRITE, MAP_SHARED, fd, 0);
     //p =  (int *)mmap(NULL, 4, PROT_READ|PROT_WRITE, MAP_PRIVATE, fd, 0);
     if (p == MAP_FAILED) {
-        perror("map");
+        perror("mmap");
         return -1;
     }
     printf("*p = %d, p = %p \n", *p, p);
