@@ -16,7 +16,7 @@ int main()
     int sockfd = socket(PF_INET, SOCK_STREAM, 0);
     // assert(sockfd > 0);
     if (sockfd < 0) {
-        error(1, errno, "create socket failed");
+        perror("socket failed");
     }
 
     struct sockaddr_in address;
@@ -36,6 +36,7 @@ int main()
 
     int ret = bind(sockfd, (struct sockaddr *)&address, sizeof(address));
     if (-1 == ret) {
+        perror("bind failed");
         if (errno == EACCES) {
             exit(1); // 没有权限
         } else if (errno == EADDRINUSE) {
@@ -55,16 +56,27 @@ int main()
         socklen_t client_addrlen = sizeof(client);
         int connfd = accept(sockfd, (struct sockaddr *)&client, &client_addrlen);
         if (connfd < 0) {
-            printf("accept failed, errno:%d\n", errno);
+            perror("accept failed");
         } else {
             char client_ip[INET_ADDRSTRLEN];
             printf("connected with %s:%d\n", inet_ntop(AF_INET, &client.sin_addr, client_ip, INET_ADDRSTRLEN), ntohs(client.sin_port));
-            char buffer[1024];
-            int n =recv(connfd, buffer, sizeof(buffer), 0);
-            printf("receive data:%s\n", buffer);
-            char buf[200];
-            int m = read(connfd, buf, sizeof(buf));
-            printf("read data:m=%d, content=%s\n", m, buf);
+            char buffer[64] = {0};
+            int n = recv(connfd, buffer, sizeof(buffer), 0);
+            printf("receive %d bytes, data:%s\n", n, buffer);
+            send(connfd, buffer, n, 0);
+
+            char buf[32] = {0};
+            int len = read(connfd, buf, sizeof(buf));
+            if (len > 0){
+                printf("read %d bytes, content=%s\n", len, buf);
+            } else if (len == 0) {
+                printf("peer closed connection\n");
+                continue;
+            } else {
+                 perror("read failed");
+                 continue;
+            }
+            
         }
     }
 

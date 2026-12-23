@@ -8,7 +8,7 @@ int main(int argc, const char *argv[])
         return 0;
     }
     FILE *fp = fopen(argv[1], "r");
-    char buf[1024];
+    char buf[1024] = {0};
     memset(buf, 0, 1024);
     fgets(buf, 1024, fp);
     printf("%s \n", buf);
@@ -28,14 +28,16 @@ int main(int argc, const char *argv[])
 void readFile(const char *filename)
 {
     FILE *f = fopen(filename, "r");
-    char buffer[4096];
-    bzero(buffer, sizeof(buffer));
+    char buffer[4096] = {0};
     
     while (fgets(buffer, 4096, f) != NULL)
     {
         /* code */
         printf("%s", buffer);
-        memset(buffer, 0, 4096);
+        //recommended memset for zeroing out the buffer
+        // memset(buffer, 0, 4096); 
+    
+        bzero(buffer, sizeof(buffer)); // 在 ‌POSIX.1-2008‌ 中正式‌移除‌
     }
 
     if (NULL != f) {

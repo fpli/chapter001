@@ -9,9 +9,9 @@
 int main()
 {
     int sockfd = socket(AF_INET, SOCK_STREAM, 0);
-    // assert(sockfd > 0);
+    assert(sockfd > 0);
     if (sockfd < 0) {
-        error(1, errno, "create socket failed");
+        perror("socket failed");
     }
 
     char *server_ip = "127.0.0.1";
@@ -23,12 +23,29 @@ int main()
 
     int ret = connect(sockfd, (struct sockaddr *)&server_addr, sizeof(server_addr));
     if (-1 == ret) {
-        printf("connect failed, errno:%d\n", errno);
+        perror("connect failed");
     }
 
     char data[] = "www.daemoncoder.com";
     send(sockfd, data, strlen(data), 0);
-    while(1);
+
+    char *str = " bye!";
+    send(sockfd, str, strlen(str), 0);
+
+    int counter = 5;
+    while (counter--) {
+        char buffer[64] = {0};
+        int len = recv(sockfd, buffer, sizeof(buffer), 0);
+        if (len > 0) {
+            printf("recv %d bytes, data: %s\n", len, buffer);
+        } else if (len == 0) {
+            printf("server closed connection\n");
+            break;
+        } else {
+            perror("recv failed");
+            break;
+        }
+    }
     close(sockfd);
     return 0;
 }
