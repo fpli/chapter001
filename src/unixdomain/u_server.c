@@ -17,8 +17,8 @@ int main(int argc, char *argv[])
 {
     int lfd, cfd, n;
     socklen_t servlen, clilen;
-    struct sockaddr_un cli_addr, serv_addr;
-    char buf[80];
+    struct sockaddr_un cli_addr = {0}, serv_addr = {0};
+    char buf[80] = {0};
 
     if ((lfd = socket(AF_UNIX, SOCK_STREAM, 0)) < 0)
         error("creating socket");
@@ -42,6 +42,7 @@ int main(int argc, char *argv[])
     if (cfd < 0)
         error("accepting");
     printf("A connection has been established.\n");
+    
     clilen -= offsetof(struct sockaddr_un, sun_path);
     cli_addr.sun_path[clilen] = '\0';
     printf("client bind sock pathname: %s \n", cli_addr.sun_path);

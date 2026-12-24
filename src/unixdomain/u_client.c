@@ -18,7 +18,7 @@ void error(const char *);
 int main(int argc, char *argv[])
 {
     int cfd, servlen, n;
-    struct sockaddr_un serv_addr, cli_addr;
+    struct sockaddr_un serv_addr = {0}, cli_addr = {0};
 
     if ((cfd = socket(AF_UNIX, SOCK_STREAM, 0)) < 0)
         error("Creating socket");

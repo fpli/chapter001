@@ -22,7 +22,7 @@ int main(int argc, char const *argv[])
         exit(1);
     }
 
-    struct sockaddr_in serv_addr, cli_addr;   
+    struct sockaddr_in serv_addr = {0}, cli_addr = {0};   
     bzero((char *) &serv_addr, sizeof(serv_addr));
     serv_addr.sin_family = AF_INET;
     serv_addr.sin_addr.s_addr = htonl(INADDR_ANY);
@@ -58,7 +58,7 @@ int main(int argc, char const *argv[])
     }
     
 
-    char buf[BUFSIZ];
+    char buf[BUFSIZ] = {0};
     while ((n = read(cfd, buf, sizeof(buf))) > 0)
     {
         printf("n: %d \n", n);

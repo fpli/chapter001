@@ -27,7 +27,7 @@ int main(int argc, char const *argv[])
         exit(1);
     }
 
-    struct sockaddr_in serv_addr;
+    struct sockaddr_in serv_addr = {0};
     bzero((char *) &serv_addr, sizeof(serv_addr));
     serv_addr.sin_family = AF_INET;
     inet_pton(AF_INET, "127.0.0.1", &serv_addr.sin_addr.s_addr);
@@ -42,7 +42,7 @@ int main(int argc, char const *argv[])
     fork();
 
     printf("pid: %d \n", getpid());
-    char buffer[BUFSIZ];
+    char buffer[BUFSIZ] = {0};
     bzero(buffer, sizeof(buffer));
     //fgets(buffer, sizeof(buffer), stdin);
     //write(sockfd, buffer, strlen(buffer));
