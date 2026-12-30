@@ -3,8 +3,6 @@
 
 cmake_minimum_required(VERSION 3.31.6)
 
-# project(chapter02)
-
 # project name
 project(chapter001 LANGUAGES C)
 
