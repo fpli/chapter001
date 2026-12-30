@@ -1,5 +1,6 @@
 #include <stdio.h>
-#include <pthread.h>
+#include <stdlib.h>
+#include <math.h>
 
 typedef int (*pfun)(int);
 
@@ -62,19 +63,45 @@ long f(int n)
   if (n == 1){
     return 10L;
   } else {
-    return f(n-1) * 2 + 6;
+    return f(n - 1) * 2 + 6;
   }
 }
 
-long ff(int n)
+int water_flower()
 {
-  long a = 10;
-  for (int i = 0; i < n; i++)
-  {
-    /* code */
-    a = (a + 3) * 2;
-  }
-  return a;
+    int a, b, c , i, count = 0;
+    for (i = 100; i < 1000; i++)
+    {
+        a = (i / 100) % 10;
+        b = (i / 10) % 10;
+        c = (i / 1) % 10;
+        
+        if (i == a * a * a + b * b * b + c * c *c){
+            printf("%d is water flower.\n", i);
+            count++;
+        }
+    }
+    printf("Total water flowers: %d\n", count);
+    return count;
+}
+
+long maximunOr(int *nums, int numsSize, int k)
+{
+    long *suf = malloc(sizeof(long) * (numsSize + 1));
+    suf[numsSize] = 0;
+    for (int i = numsSize - 1; i >= 0; i--)
+    {
+      suf[i] = suf[i + 1] | nums[i];
+    }
+    long res = 0;
+    long pre = 0;
+    for (size_t i = 0; i < numsSize; i++)
+    {
+      res = fmax(res, pre | (nums[i] << k | suf[i + 1]));
+      pre |= nums[i];
+    }
+    free(suf);
+    return res;
 }
 
 int main(int argc, char *args[])
@@ -113,24 +140,11 @@ int main(int argc, char *args[])
               "to avoid exceeding the 80-character limit. "
               "======================================= ";
   printf("%s\n", str);
+
+  int nums[] = {8, 1, 2};
+  long maxOr = maximunOr(nums, sizeof(nums) / sizeof(nums[0]), 2);
+  printf("maxOr = %ld\n", maxOr);
+  
   getchar();
   return 0;
-}
-
-int water_flower()
-{
-    int a, b, c , i, count = 0;
-    for (i = 100; i < 1000; i++)
-    {
-        a = (i / 100) % 10;
-        b = (i / 10) % 10;
-        c = (i / 1) % 10;
-        
-        if (i == a * a * a + b * b * b + c * c *c){
-            printf("%d is water flower.\n", i);
-            count++;
-        }
-    }
-    printf("Total water flowers: %d\n", count);
-    return count;
 }
